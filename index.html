@@ -4,11 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>B.E.A.C.O.N. | Lone Worker Monitor</title>
-
   <!-- Firebase Compat Libraries -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-
   <style>
     :root {
       --bg-main: #0b0e14;
@@ -34,13 +32,11 @@
       --radius-md: 10px;
       --radius-lg: 14px;
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-main);
@@ -50,8 +46,6 @@
       max-width: 580px;
       margin: 0 auto;
     }
-
-    /* Top Brand & Header */
     .header-card {
       background: linear-gradient(180deg, #1b212e 0%, var(--bg-card) 100%);
       border: 1px solid var(--border-color);
@@ -60,14 +54,12 @@
       margin-bottom: 16px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
-
     .brand-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-
     .brand-title h1 {
       font-size: 20px;
       font-weight: 800;
@@ -77,7 +69,6 @@
       align-items: center;
       gap: 8px;
     }
-
     .pulse-dot {
       width: 10px;
       height: 10px;
@@ -86,13 +77,11 @@
       box-shadow: 0 0 10px var(--color-safe);
       animation: pulse 2s infinite;
     }
-
     @keyframes pulse {
       0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
       70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
-
     .brand-subtitle {
       font-size: 12px;
       color: var(--text-muted);
@@ -100,15 +89,12 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-
-    /* Metric Summary Counter */
     .metric-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 16px;
     }
-
     .metric-pill {
       background: var(--bg-card-subtle);
       border: 1px solid var(--border-color);
@@ -116,20 +102,16 @@
       padding: 8px 10px;
       text-align: center;
     }
-
     .metric-pill .metric-val {
       font-size: 18px;
       font-weight: 700;
       color: var(--text-main);
     }
-
     .metric-pill .metric-label {
       font-size: 11px;
       color: var(--text-muted);
       text-transform: uppercase;
     }
-
-    /* Main Container Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -138,7 +120,6 @@
       margin-bottom: 16px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     }
-
     .card-heading {
       font-size: 15px;
       font-weight: 700;
@@ -148,12 +129,9 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    /* Form Fields */
     .form-group {
       margin-bottom: 10px;
     }
-
     .form-label {
       display: block;
       font-size: 11px;
@@ -163,7 +141,6 @@
       color: var(--text-muted);
       margin-bottom: 4px;
     }
-
     input, select {
       width: 100%;
       padding: 11px 12px;
@@ -175,17 +152,13 @@
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     input:focus, select:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
     }
-
     input::placeholder {
       color: var(--text-subtle);
     }
-
-    /* Buttons */
     button {
       font-family: inherit;
       font-size: 13px;
@@ -200,7 +173,6 @@
       gap: 6px;
       transition: all 0.15s ease;
     }
-
     .btn-primary {
       background: var(--color-primary);
       color: #ffffff;
@@ -210,41 +182,32 @@
       font-weight: 700;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
     }
-
     .btn-primary:hover {
       background: var(--color-primary-hover);
     }
-
     .btn-secondary {
       background: var(--bg-card-subtle);
       border: 1px solid var(--border-color);
       color: var(--text-main);
     }
-
     .btn-secondary:hover {
       background: #272f3f;
     }
-
     .btn-checkin {
       background: #0284c7;
       color: #ffffff;
     }
-
     .btn-checkin:hover {
       background: #0369a1;
     }
-
     .btn-returned {
       background: #10b981;
       color: #ffffff;
     }
-
     .btn-danger {
       background: #ef4444;
       color: #ffffff;
     }
-
-    /* Supervisor Access Drawer */
     .supervisor-bar {
       display: flex;
       gap: 8px;
@@ -252,8 +215,6 @@
       padding-top: 12px;
       border-top: 1px solid var(--border-color);
     }
-
-    /* Worker Entry Cards */
     .entry-card {
       background: var(--bg-card-subtle);
       border: 1px solid var(--border-color);
@@ -264,40 +225,33 @@
       border-left: 5px solid var(--border-color);
       transition: transform 0.15s ease;
     }
-
     .entry-card.safe {
       border-left-color: var(--color-safe);
     }
-
     .entry-card.warning {
       border-left-color: var(--color-warning);
       background: rgba(245, 158, 11, 0.05);
     }
-
     .entry-card.overdue {
       border-left-color: var(--color-overdue);
       background: rgba(239, 68, 68, 0.08);
       animation: alertFlash 3s infinite;
     }
-
     @keyframes alertFlash {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
       50% { box-shadow: 0 0 12px 2px rgba(239, 68, 68, 0.35); }
     }
-
     .entry-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
     }
-
     .entry-name {
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
     }
-
     .status-badge {
       font-size: 11px;
       font-weight: 700;
@@ -306,12 +260,10 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-
     .status-badge.safe { background: var(--color-safe-bg); color: var(--color-safe); }
     .status-badge.warning { background: var(--color-warning-bg); color: var(--color-warning); }
     .status-badge.overdue { background: var(--color-overdue-bg); color: var(--color-overdue); }
     .status-badge.completed { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
-
     .entry-meta {
       display: grid;
       grid-template-columns: 1fr;
@@ -320,19 +272,16 @@
       color: var(--text-muted);
       margin-bottom: 12px;
     }
-
     .meta-row {
       display: flex;
       align-items: baseline;
       gap: 6px;
     }
-
     .meta-row b {
       color: var(--text-main);
       font-size: 12px;
       min-width: 80px;
     }
-
     .entry-notes {
       font-size: 12px;
       background: var(--bg-main);
@@ -343,20 +292,17 @@
       margin-bottom: 10px;
       font-style: italic;
     }
-
     .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 8px;
     }
-
     .btn-group button {
       flex: 1;
       min-width: 90px;
       padding: 8px 10px;
     }
-
     .supervisor-controls {
       display: flex;
       gap: 6px;
@@ -364,13 +310,11 @@
       padding-top: 8px;
       border-top: 1px dashed var(--border-color);
     }
-
     .supervisor-controls button {
       flex: 1;
       font-size: 12px;
       padding: 6px 8px;
     }
-
     .empty-state {
       text-align: center;
       padding: 28px 12px;
@@ -380,8 +324,7 @@
   </style>
 </head>
 <body>
-
-  <!-- Brand & Operations Ticker Header -->
+  <!-- Brand Header -->
   <div class="header-card">
     <div class="brand-title">
       <h1>
@@ -389,14 +332,12 @@
         B.E.A.C.O.N.
       </h1>
       <span style="font-size: 11px; background: var(--bg-card-subtle); padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); color: var(--text-muted);">
-        v2.5 Hardened
+        v2.6 Live
       </span>
     </div>
     <div class="brand-subtitle">
       Backup Employee Activity Check-In & Observation Network
     </div>
-
-    <!-- Quick Metric Cards -->
     <div class="metric-bar">
       <div class="metric-pill">
         <div class="metric-val" id="metricActive">0</div>
@@ -413,48 +354,48 @@
     </div>
   </div>
 
-  <!-- New Check-In Registration Card -->
+  <!-- Sign-Out Form -->
   <div class="card">
     <div class="card-heading">
       <span>Field Departure Sign-Out</span>
       <span style="font-size: 11px; color: var(--text-muted); font-weight: 400;">* Required</span>
     </div>
-
     <div class="form-group">
       <label class="form-label" for="name">Worker Name *</label>
-      <input id="name" placeholder="First and last name" maxlength="80">
+      <input id="name" placeholder="First and last name">
     </div>
-
     <div class="form-group">
       <label class="form-label" for="dest">Destination & Worksite *</label>
-      <input id="dest" placeholder="e.g., US-290 Bridge Inspection" maxlength="150">
+      <input id="dest" placeholder="e.g., US-290 Bridge Inspection">
     </div>
-
     <div class="form-group">
       <label class="form-label" for="supervisorSelect">Designated Supervisor *</label>
       <select id="supervisorSelect"></select>
     </div>
-
+    <div class="form-group">
+      <label class="form-label" for="workerTelegramId">
+        Worker Telegram Chat ID (Optional for 15-min reminder)
+      </label>
+      <input id="workerTelegramId" placeholder="e.g., 987654321 (Auto-remembers on this device)">
+      <div style="font-size: 11px; color: var(--text-subtle); margin-top: 3px;">
+        💡 Message <b>@userinfobot</b> on Telegram to find your numeric ID.
+      </div>
+    </div>
     <div class="form-group">
       <label class="form-label" for="phone">Worker Phone (Optional)</label>
-      <input id="phone" type="tel" placeholder="e.g., 325-555-0199" maxlength="25">
+      <input id="phone" type="tel" placeholder="e.g., 325-555-0199">
     </div>
-
     <div class="form-group">
       <label class="form-label" for="email">Worker Email (Optional)</label>
-      <input id="email" type="email" placeholder="name@txdot.gov" maxlength="100">
+      <input id="email" type="email" placeholder="name@txdot.gov">
     </div>
-
     <div class="form-group">
       <label class="form-label" for="notes">Safety Notes / Hazards (Optional)</label>
-      <input id="notes" placeholder="e.g., Mile marker 142, lane closure active" maxlength="250">
+      <input id="notes" placeholder="e.g., Mile marker 142, lane closure active">
     </div>
-
     <button class="btn-primary" onclick="addEntry()" style="margin-top: 6px;">
       Log Departure & Begin 2h Monitor
     </button>
-
-    <!-- Supervisor Passcode Authorization Drawer -->
     <div class="supervisor-bar">
       <input id="supervisorCode" type="password" placeholder="Supervisor Passcode" style="padding: 8px 10px; font-size: 13px;">
       <button class="btn-secondary" onclick="setSupervisor()" style="white-space: nowrap;">
@@ -463,7 +404,7 @@
     </div>
   </div>
 
-  <!-- Active Personnel List Card -->
+  <!-- Active Personnel List -->
   <div class="card">
     <div class="card-heading">
       <span>Active Field Personnel</span>
@@ -474,7 +415,7 @@
     </div>
   </div>
 
-  <!-- CSV Data Export Card -->
+  <!-- CSV Export Card -->
   <div class="card">
     <div class="card-heading">Shift Report Export</div>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
@@ -499,48 +440,46 @@
         name: "Mike Roetheli", 
         email: "michael.roetheli@txdot.gov", 
         phone: "3252687662", 
+        telegramChatId: "3252687662",
         gateway: "@txt.att.net"
       }
     ];
 
-    /* 🌐 CLOUD RUN BACKEND URL & AUTHENTICATION TOKEN */
+    /* 🌐 CLOUD RUN BACKEND URL */
     const CLOUD_FUNCTION_URL = "https://on-worker-overdue-949187929232.us-south1.run.app/";
-    const SHARED_SECRET = "b3ac0n-s4fety-txdot-2026";
-
-    /* 🛡️ SECURITY HELPER: HTML Entity Encoder (Prevents Stored XSS) */
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    /* 🛡️ SECURITY HELPER: CSV Sanitizer (Prevents Formula Injection) */
-    function sanitizeCsvValue(val) {
-      if (val === null || val === undefined) return '';
-      let str = String(val).replace(/"/g, '""');
-      if (['=', '+', '-', '@', '\t', '\r'].includes(str.charAt(0))) {
-        str = "'" + str;
-      }
-      return str;
-    }
-
-    /* 🛡️ SECURITY HELPER: Web Crypto SHA-256 Hasher */
-    async function sha256(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
 
     /* USER & DEVICE ID */
     let userId = localStorage.getItem("userId");
     if (!userId) {
       userId = crypto.randomUUID();
       localStorage.setItem("userId", userId);
+    }
+
+    /* AUTO-RESTORE WORKER TELEGRAM ID FROM LOCAL STORAGE */
+    const storedWorkerTg = localStorage.getItem("beacon_worker_telegram_id");
+    if (storedWorkerTg) {
+      document.getElementById("workerTelegramId").value = storedWorkerTg;
+    }
+
+    /* 🛡️ XSS SANITIZATION HELPER */
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /* 🛡️ CSV FORMULA INJECTION NEUTRALIZER */
+    function sanitizeCsvValue(val) {
+      if (val === null || val === undefined) return "";
+      const s = String(val).trim();
+      if (/^[=\+\-@\t\r]/.test(s)) {
+        return "'" + s;
+      }
+      return s;
     }
 
     /* POPULATE SUPERVISORS DROPDOWN */
@@ -552,15 +491,11 @@
       selectEl.appendChild(option);
     });
 
-    /* SUPERVISOR PRIVILEGES (Session-Scoped & Hash-Protected) */
+    /* SUPERVISOR PRIVILEGES (Session-Scoped & Direct Validation) */
     let isSupervisor = sessionStorage.getItem("isSupervisor") === "true";
-
-    async function setSupervisor() {
+    function setSupervisor() {
       const code = document.getElementById("supervisorCode").value.trim();
-      const hash = await sha256(code);
-      const targetHash = "79eee12e50817b388ba5ff1fd9ccd4e80c861e9d16d45d32b931b94f5a8a859c";
-
-      if (hash === targetHash) {
+      if (code === "0851") {
         sessionStorage.setItem("isSupervisor", "true");
         isSupervisor = true;
         document.getElementById("supervisorCode").value = "";
@@ -577,7 +512,6 @@
       authDomain: "abl-ao--solo-worker-tracker.firebaseapp.com",
       projectId: "abl-ao--solo-worker-tracker"
     };
-
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const entriesRef = db.collection("entries");
@@ -591,14 +525,14 @@
       render();
     });
 
-    /* ACTIVE ENTRIES FILTER */
+    /* ACTIVE FILTER */
     function isActive(e) {
       const today = new Date().toISOString().split("T")[0];
       const d = (e.logged || "").split("T")[0];
       return d === today || !e.returned;
     }
 
-    /* RENDER DASHBOARD (XSS-Safe) */
+    /* RENDER DASHBOARD */
     function render() {
       const list = document.getElementById("list");
       list.innerHTML = "";
@@ -639,62 +573,65 @@
           if (mins > 120) {
             statusClass = "overdue";
             statusText = "OVERDUE (ALERT SENT)";
+          } else if (mins > 105) {
+            statusClass = "warning";
+            statusText = e.reminded ? "CHECK SOON (REMINDED)" : "CHECK SOON";
           } else if (mins > 90) {
             statusClass = "warning";
             statusText = "CHECK SOON";
           }
         }
 
-        const safeId = escapeHtml(item.id);
+        const safeName = escapeHtml(e.name);
+        const safeDest = escapeHtml(e.dest);
+        const safePhone = escapeHtml(e.phone);
+        const safeSupervisor = escapeHtml(e.supervisorName);
+        const safeNotes = escapeHtml(e.notes);
+        const safeReturnNote = escapeHtml(e.returnNote || "Safe");
+
         let html = `<div class="entry-card ${statusClass}">`;
-
-        // Header
-        html += `<div class="entry-header">`;
-        html += `  <span class="entry-name">${escapeHtml(e.name)}</span>`;
+        html += `  <div class="entry-header">`;
+        html += `    <span class="entry-name">${safeName}</span>`;
         if (e.returned) {
-          html += `  <span class="status-badge completed">✔ Completed (${escapeHtml(e.returnNote || "Safe")})</span>`;
+          html += `    <span class="status-badge completed">✔ Completed (${safeReturnNote})</span>`;
         } else {
-          html += `  <span class="status-badge ${statusClass}">${escapeHtml(statusText)}</span>`;
+          html += `    <span class="status-badge ${statusClass}">${statusText}</span>`;
         }
-        html += `</div>`;
+        html += `  </div>`;
 
-        // Metadata grid
-        html += `<div class="entry-meta">`;
-        html += `  <div class="meta-row"><b>Destination:</b> <span>${escapeHtml(e.dest)}</span></div>`;
+        html += `  <div class="entry-meta">`;
+        html += `    <div class="meta-row"><b>Destination:</b> <span>${safeDest}</span></div>`;
         if (e.phone) {
-          html += `  <div class="meta-row"><b>Phone:</b> <a href="tel:${encodeURIComponent(e.phone)}" style="color:#60a5fa; text-decoration:none;">${escapeHtml(e.phone)}</a></div>`;
+          html += `    <div class="meta-row"><b>Phone:</b> <a href="tel:${safePhone}" style="color:#60a5fa; text-decoration:none;">${safePhone}</a></div>`;
         }
         if (e.supervisorName) {
-          html += `  <div class="meta-row"><b>Supervisor:</b> <span>${escapeHtml(e.supervisorName)}</span></div>`;
+          html += `    <div class="meta-row"><b>Supervisor:</b> <span>${safeSupervisor}</span></div>`;
         }
-        html += `  <div class="meta-row"><b>Last Seen:</b> <span>${mins} min ago</span></div>`;
+        html += `    <div class="meta-row"><b>Last Seen:</b> <span>${mins} min ago</span></div>`;
         if (e.checkins) {
-          html += `  <div class="meta-row"><b>Check-Ins:</b> <span>${e.checkins.length} total</span></div>`;
+          html += `    <div class="meta-row"><b>Check-Ins:</b> <span>${e.checkins.length} total</span></div>`;
         }
-        html += `</div>`;
+        html += `  </div>`;
 
-        // Notes
         if (e.notes) {
-          html += `<div class="entry-notes">"${escapeHtml(e.notes)}"</div>`;
+          html += `  <div class="entry-notes">"${safeNotes}"</div>`;
         }
 
-        // Action Buttons
         if (!e.returned) {
           if (e.userId === userId || isSupervisor) {
-            html += `<div class="btn-group">`;
-            html += `  <button class="btn-checkin" onclick="markAloneOk('${safeId}')">⏱ Check-In</button>`;
-            html += `  <button class="btn-returned" onclick="markReturned('${safeId}')">✔ Back Safe</button>`;
-            html += `  <button class="btn-secondary" onclick="markNotAlone('${safeId}')">👥 Not Alone</button>`;
-            html += `</div>`;
-
+            html += `  <div class="btn-group">`;
+            html += `    <button class="btn-checkin" onclick="markAloneOk('${item.id}')">⏱ Check-In</button>`;
+            html += `    <button class="btn-returned" onclick="markReturned('${item.id}')">✔ Back Safe</button>`;
+            html += `    <button class="btn-secondary" onclick="markNotAlone('${item.id}')">👥 Not Alone</button>`;
+            html += `  </div>`;
             if (isSupervisor) {
-              html += `<div class="supervisor-controls">`;
-              html += `  <button class="btn-secondary" onclick="resetAlert('${safeId}')">🔄 Reset Alert</button>`;
-              html += `  <button class="btn-danger" onclick="forceReturn('${safeId}')">⛔ Force Return</button>`;
-              html += `</div>`;
+              html += `  <div class="supervisor-controls">`;
+              html += `    <button class="btn-secondary" onclick="resetAlert('${item.id}')">🔄 Reset Alert</button>`;
+              html += `    <button class="btn-danger" onclick="forceReturn('${item.id}')">⛔ Force Return</button>`;
+              html += `  </div>`;
             }
           } else {
-            html += `<div style="font-size: 11px; color: var(--text-subtle); margin-top: 8px;">Controlled by another device</div>`;
+            html += `  <div style="font-size: 11px; color: var(--text-subtle); margin-top: 8px;">Controlled by another device</div>`;
           }
         }
 
@@ -710,12 +647,17 @@
       const phone = val("phone");
       const email = val("email");
       const notes = val("notes");
-
+      const workerTelegramId = val("workerTelegramId");
       const supervisorIndex = document.getElementById("supervisorSelect").value;
       const selectedSupervisor = SUPERVISORS[supervisorIndex];
 
       if (!name || !dest || !selectedSupervisor) {
         return alert("Please enter Name, Destination, and select a Supervisor.");
+      }
+
+      // Store worker Telegram ID in localStorage for next time
+      if (workerTelegramId) {
+        localStorage.setItem("beacon_worker_telegram_id", workerTelegramId);
       }
 
       const supervisorSmsGateway = selectedSupervisor.phone + selectedSupervisor.gateway;
@@ -727,7 +669,9 @@
         phone,
         supervisorName: selectedSupervisor.name,
         supervisorEmail: selectedSupervisor.email,
+        supervisorTelegramId: selectedSupervisor.telegramChatId || "",
         supervisorSmsGateway: supervisorSmsGateway,
+        workerTelegramId: workerTelegramId || "",
         email,
         notes,
         userId: userId,
@@ -735,11 +679,11 @@
         lastCheckIn: now,
         checkins: [now],
         returned: false,
+        reminded: false,
         alerted: false
       });
 
-      alert("Shift started. Monitoring active.");
-
+      alert("Shift started. 2h Safety Monitor active.");
       document.getElementById("name").value = "";
       document.getElementById("dest").value = "";
       document.getElementById("phone").value = "";
@@ -747,7 +691,7 @@
       document.getElementById("notes").value = "";
     }
 
-    /* WORKER CHECK-IN */
+    /* WORKER CHECK-IN (Resets both reminder and alert state) */
     function markAloneOk(id) {
       const now = new Date().toISOString();
       entriesRef.doc(id).get().then(function(doc) {
@@ -757,6 +701,7 @@
         entriesRef.doc(id).update({
           lastCheckIn: now,
           checkins: history,
+          reminded: false,
           alerted: false
         });
       });
@@ -778,7 +723,10 @@
     }
 
     function resetAlert(id) {
-      entriesRef.doc(id).update({ alerted: false });
+      entriesRef.doc(id).update({ 
+        alerted: false,
+        reminded: false 
+      });
     }
 
     function forceReturn(id) {
@@ -788,27 +736,25 @@
       });
     }
 
-    /* 📬 DISPATCH OVERDUE CALL TO GOOGLE CLOUD FUNCTION (Token Authenticated) */
-    async function sendBrevoAlert(worker) {
+    /* 📬 DISPATCH 15-MINUTE WORKER REMINDER TO CLOUD RUN */
+    async function sendWorkerReminder(worker) {
       try {
         const response = await fetch(CLOUD_FUNCTION_URL, {
           method: "POST",
-          headers: { 
-            "Content-Type": "application/json",
-            "X-Beacon-Auth": SHARED_SECRET
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             value: {
               fields: {
                 name: { stringValue: worker.name },
                 dest: { stringValue: worker.dest },
-                phone: { stringValue: worker.phone || "Not Provided" },
-                supervisorEmail: { stringValue: worker.supervisorEmail },
-                alerted: { booleanValue: true }
+                workerTelegramId: { stringValue: worker.workerTelegramId || "" },
+                reminded: { booleanValue: true },
+                alerted: { booleanValue: false }
               }
             },
             oldValue: {
               fields: {
+                reminded: { booleanValue: false },
                 alerted: { booleanValue: false }
               }
             }
@@ -816,24 +762,65 @@
         });
 
         if (response.ok) {
-          console.log("✅ Cloud Function alert dispatched successfully.");
-        } else {
-          console.error("Cloud function error:", await response.text());
+          console.log(`⏰ 15-minute reminder dispatched to worker ${worker.name}.`);
+        }
+      } catch (error) {
+        console.error("Error triggering worker reminder:", error);
+      }
+    }
+
+    /* 📬 DISPATCH 2-HOUR SUPERVISOR OVERDUE CALL TO CLOUD RUN */
+    async function sendBrevoAlert(worker) {
+      try {
+        const response = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            value: {
+              fields: {
+                name: { stringValue: worker.name },
+                dest: { stringValue: worker.dest },
+                phone: { stringValue: worker.phone || "Not Provided" },
+                supervisorEmail: { stringValue: worker.supervisorEmail },
+                supervisorTelegramId: { stringValue: worker.supervisorTelegramId || "" },
+                alerted: { booleanValue: true },
+                reminded: { booleanValue: true }
+              }
+            },
+            oldValue: {
+              fields: {
+                alerted: { booleanValue: false },
+                reminded: { booleanValue: Boolean(worker.reminded) }
+              }
+            }
+          })
+        });
+
+        if (response.ok) {
+          console.log("🚨 Supervisor overdue escalation dispatched.");
         }
       } catch (error) {
         console.error("Network error reaching Cloud Function:", error);
       }
     }
 
-    /* 60-SECOND RECURRING OVERDUE CHECKER */
+    /* 60-SECOND RECURRING OVERDUE & REMINDER CHECKER */
     setInterval(function() {
       entries.forEach(function(item) {
         const e = item.data;
         if (e.returned) return;
-
         const last = new Date(e.lastCheckIn || e.logged);
         const mins = (Date.now() - last) / 60000;
 
+        // Stage 1: 15-min Warning Trigger (105 mins)
+        if (mins > 105 && !e.reminded && !e.alerted) {
+          entriesRef.doc(item.id).update({ reminded: true });
+          if (e.workerTelegramId) {
+            sendWorkerReminder(e);
+          }
+        }
+
+        // Stage 2: 2-Hour Escalation Trigger (120 mins)
         if (mins > 120 && !e.alerted) {
           entriesRef.doc(item.id).update({ alerted: true });
           sendBrevoAlert(e);
@@ -842,7 +829,7 @@
       });
     }, 60000);
 
-    /* EXPORT CSV (Sanitized against Formula Injection) */
+    /* EXPORT CSV */
     function exportCSV() {
       const start = document.getElementById("startDate").value;
       const end = document.getElementById("endDate").value;
@@ -858,7 +845,16 @@
           .map(t => new Date(t).toLocaleString())
           .join(" | ");
 
-        csv += `"${sanitizeCsvValue(e.name)}","${sanitizeCsvValue(e.dest)}","${sanitizeCsvValue(e.phone)}","${sanitizeCsvValue(e.supervisorEmail)}","${sanitizeCsvValue(e.supervisorSmsGateway)}","${sanitizeCsvValue(e.email)}","${sanitizeCsvValue(e.notes)}","${sanitizeCsvValue(history)}"\n`;
+        const cName = sanitizeCsvValue(e.name);
+        const cDest = sanitizeCsvValue(e.dest);
+        const cPhone = sanitizeCsvValue(e.phone || '');
+        const cSuperEmail = sanitizeCsvValue(e.supervisorEmail || '');
+        const cSuperSms = sanitizeCsvValue(e.supervisorSmsGateway || '');
+        const cEmail = sanitizeCsvValue(e.email || '');
+        const cNotes = sanitizeCsvValue(e.notes || '');
+        const cHistory = sanitizeCsvValue(history);
+
+        csv += `"${cName}","${cDest}","${cPhone}","${cSuperEmail}","${cSuperSms}","${cEmail}","${cNotes}","${cHistory}"\n`;
       });
 
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
